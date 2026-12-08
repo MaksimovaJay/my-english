@@ -38,7 +38,8 @@ export function Nav() {
           <span className="text-gradient text-xl font-extrabold">{appName}</span>
           <ThemeToggle />
         </div>
-        <ProfileSwitch className="mb-2 self-start" />`n        <LanguageSwitch className="mb-3 self-start" />
+        <ProfileSwitch className="mb-2 self-start" />
+        <LanguageSwitch className="mb-3 self-start" />
         {links.map(({ href, label, icon: Icon }) => {
           const active = isActive(pathname, href);
           return (

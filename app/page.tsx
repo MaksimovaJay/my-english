@@ -22,7 +22,10 @@ export default function HomePage() {
 
   return (
     <div className="mx-auto flex max-w-xl flex-col gap-4 text-center">
-      <div className="flex flex-wrap justify-center gap-2">`n        <ProfileSwitch />`n        <LanguageSwitch />`n      </div>
+      <div className="flex flex-wrap justify-center gap-2">
+        <ProfileSwitch />
+        <LanguageSwitch />
+      </div>
       <h1 className="text-3xl font-extrabold">{greeting()}, <span className="text-gradient">{profile === 'jay' ? 'MJay' : PROFILES[profile].name}</span> 👋</h1>
       <DailyPlan />
       <WordOfDay />
