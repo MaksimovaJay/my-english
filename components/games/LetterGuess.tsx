@@ -6,13 +6,15 @@ import { LETTER_LIVES, isWordSolved, letterWords, maskWord } from '@/lib/learnin
 import { recordGameCorrect } from '@/lib/learning/daily';
 import { useAutoAdvance } from '@/components/exercises/useAutoAdvance';
 import { cn } from '@/lib/utils';
+import { lowerFor, useLang } from '@/lib/learning/language';
 import { practiceWeight, pickWeighted } from '@/lib/learning/weighting';
 
-const ALPHABET = 'abcdefghijklmnopqrstuvwxyz'.split('');
 const REVEAL_MS = 1500;
 
-/** «Буквы»: guess the English word letter by letter from its translation. */
+/** «Буквы»: guess the word letter by letter from its translation (alphabet of the language being studied). */
 export function LetterGuess({ items, random = Math.random }: { items: VocabItem[]; random?: () => number }) {
+  const { letters, lang } = useLang();
+  const ALPHABET = useMemo(() => letters.split(''), [letters]);
   const pool = useMemo(() => letterWords(items), [items]);
   const [roundKey, setRoundKey] = useState(0);
   const target = useMemo(() => pickWeighted(pool, practiceWeight, random) ?? null, [pool, random, roundKey]);
@@ -34,7 +36,7 @@ export function LetterGuess({ items, random = Math.random }: { items: VocabItem[
     if (!target || over || guessed.has(letter)) return;
     const next = new Set(guessed).add(letter);
     setGuessed(next);
-    if (!target.english.toLowerCase().includes(letter)) {
+    if (!lowerFor(target.english).includes(letter)) {
       const m = misses + 1;
       setMisses(m);
       if (m >= LETTER_LIVES) advance(nextRound, REVEAL_MS);
@@ -48,8 +50,8 @@ export function LetterGuess({ items, random = Math.random }: { items: VocabItem[
   useEffect(() => {
     function onKey(e: KeyboardEvent) {
       if (e.ctrlKey || e.metaKey || e.altKey) return;
-      const k = e.key.toLowerCase();
-      if (/^[a-z]$/.test(k)) guess(k);
+      const k = lowerFor(e.key);
+      if (ALPHABET.includes(k)) guess(k);
     }
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
@@ -71,10 +73,10 @@ export function LetterGuess({ items, random = Math.random }: { items: VocabItem[
         {solved && <span className="text-green-600">✅ Верно!</span>}
         {lost && <span className="text-red-600">Это слово: <strong>{target.english}</strong></span>}
       </div>
-      <div className="grid max-w-sm grid-cols-7 gap-1.5 sm:grid-cols-9">
+      <div lang={lang} className="grid max-w-sm grid-cols-7 gap-1.5 sm:grid-cols-9">
         {ALPHABET.map((letter) => {
           const used = guessed.has(letter);
-          const hit = used && target.english.toLowerCase().includes(letter);
+          const hit = used && lowerFor(target.english).includes(letter);
           return (
             <button
               key={letter}

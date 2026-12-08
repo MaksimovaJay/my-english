@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import { Plus, X } from 'lucide-react';
 import { useWordsStore } from '@/lib/storage/wordsStore';
+import { lowerFor, useLang } from '@/lib/learning/language';
 import { useTopics } from '@/components/topics/useTopicContents';
 import { createInitialReviewState } from '@/lib/learning/review';
 import { toISODate } from '@/lib/learning/date';
@@ -15,6 +16,7 @@ export function QuickAddWord() {
   const words = useWordsStore((s) => s.items);
   const add = useWordsStore((s) => s.add);
   const topics = useTopics();
+  const { lang, name, myWordsTopic } = useLang();
   const [open, setOpen] = useState(false);
   const [form, setForm] = useState(EMPTY);
   const [error, setError] = useState<string | null>(null);
@@ -33,7 +35,7 @@ export function QuickAddWord() {
       setError('Впишите слово и перевод.');
       return;
     }
-    const existing = words.find((w) => w.english.toLowerCase() === english.toLowerCase());
+    const existing = words.find((w) => lowerFor(w.english) === lowerFor(english));
     if (existing) {
       setError(`Это слово уже есть: ${existing.english} — ${existing.translation}`);
       return;
@@ -66,7 +68,11 @@ export function QuickAddWord() {
         type="button"
         aria-label="Добавить слово"
         className="fixed bottom-[calc(5rem+env(safe-area-inset-bottom))] right-4 z-20 flex h-14 w-14 items-center justify-center rounded-full bg-gradient-to-r from-violet-600 to-pink-500 text-white shadow-lg shadow-pink-500/30 transition hover:scale-105 md:bottom-6 md:right-6"
-        onClick={() => setOpen(true)}
+        onClick={() => {
+          // A new word goes to «Мои слова» of the language being studied, unless another topic of it is chosen.
+          if (!topics.some((t) => t.id === form.category)) setForm((f) => ({ ...f, category: myWordsTopic }));
+          setOpen(true);
+        }}
       >
         <Plus size={28} />
       </button>
@@ -84,7 +90,7 @@ export function QuickAddWord() {
             </div>
             <div className="flex flex-col gap-3 text-sm">
               <label className="flex flex-col gap-1">
-                Слово по-английски
+                {lang === 'en' ? 'Слово по-английски' : `Слово (${name})`}
                 <input autoFocus autoCapitalize="none" autoCorrect="off" className="rounded border bg-transparent px-2 py-1.5" value={form.english} onChange={set('english')} />
               </label>
               <label className="flex flex-col gap-1">
@@ -94,6 +100,7 @@ export function QuickAddWord() {
               <label className="flex flex-col gap-1">
                 Тема
                 <select className="rounded border bg-transparent px-2 py-1.5" value={form.category} onChange={set('category')}>
+                  {!topics.some((t) => t.id === myWordsTopic) && <option value={myWordsTopic}>✍️ Мои слова</option>}
                   {topics.map((t) => (
                     <option key={t.id} value={t.id}>{t.emoji} {t.title}</option>
                   ))}

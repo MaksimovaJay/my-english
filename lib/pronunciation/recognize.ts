@@ -51,7 +51,7 @@ export const browserRecognizer: Recognizer = (lang) =>
 
 /** Lower-case letters, digits and spaces only, so punctuation and apostrophes never decide the result. */
 export function normalizeSpoken(text: string): string {
-  return text.toLowerCase().replace(/[’']/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
+  return text.toLocaleLowerCase(/[İıŞşĞğ]/.test(text) ? 'tr-TR' : 'en-US').replace(/[’']/g, '').replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
 }
 
 export function isSpokenMatch(heard: string[], target: string): boolean {

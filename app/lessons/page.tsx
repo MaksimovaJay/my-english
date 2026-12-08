@@ -7,18 +7,21 @@ import { buildLesson, LessonInput, nextLessonNumber } from '@/lib/learning/lesso
 import { isQuotaError, QUOTA_MESSAGE } from '@/lib/learning/images';
 import { LessonForm } from '@/components/lessons/LessonForm';
 import { pluralRu } from '@/lib/utils';
+import { useLanguageStore } from '@/lib/learning/language';
 import { useTopics } from '@/components/topics/useTopicContents';
 import { commitLessonStudy, studiedEnglish } from '@/components/lessons/commitLesson';
 
 export default function LessonsPage() {
-  const lessons = useLessonsStore((s) => s.items);
+  const allLessons = useLessonsStore((s) => s.items);
+  const lang = useLanguageStore((s) => s.lang);
+  const lessons = allLessons.filter((l) => (l.lang ?? 'en') === lang);
   const addLesson = useLessonsStore((s) => s.add);
   const [creating, setCreating] = useState(false);
   const topics = useTopics();
   const sorted = [...lessons].sort((a, b) => b.date.localeCompare(a.date) || b.number - a.number);
 
   function save(input: LessonInput) {
-    const built = buildLesson(input, nextLessonNumber(lessons));
+    const built = buildLesson({ ...input, lang }, nextLessonNumber(lessons));
     try {
       addLesson(commitLessonStudy(built, topics));
     } catch (err) {

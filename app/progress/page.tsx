@@ -1,7 +1,6 @@
 'use client';
 
-import { useWordsStore } from '@/lib/storage/wordsStore';
-import { usePhrasesStore } from '@/lib/storage/phrasesStore';
+import { useLangVocab } from '@/components/topics/useTopicContents';
 import { useSettingsStore } from '@/lib/storage/settingsStore';
 import { computeProgressStats } from '@/lib/learning/progressStats';
 import { pluralRu } from '@/lib/utils';
@@ -17,8 +16,7 @@ function StatCard({ label, value }: { label: string; value: number }) {
 }
 
 export default function ProgressPage() {
-  const words = useWordsStore((s) => s.items);
-  const phrases = usePhrasesStore((s) => s.items);
+  const { words, phrases } = useLangVocab();
   const streak = useSettingsStore((s) => s.streak);
   const stats = computeProgressStats([...words, ...phrases]);
 

@@ -12,6 +12,7 @@ import { QuestionCards } from '@/components/games/QuestionCards';
 import { DiceGame } from '@/components/games/DiceGame';
 import { useLessonsStore } from '@/lib/storage/lessonsStore';
 import { lessonDecks, lessonDiceModes } from '@/lib/learning/lessonGames';
+import { useLanguageStore } from '@/lib/learning/language';
 import { useTopicContents } from '@/components/topics/useTopicContents';
 import { cn } from '@/lib/utils';
 
@@ -34,7 +35,9 @@ export default function GamesPage() {
   const [game, setGame] = useState<Game>('matching');
   const [topicId, setTopicId] = useState('all');
   const [round, setRound] = useState(0);
-  const lessons = useLessonsStore((s) => s.items);
+  const lang = useLanguageStore((s) => s.lang);
+  const allLessons = useLessonsStore((s) => s.items);
+  const lessons = useMemo(() => allLessons.filter((l) => (l.lang ?? 'en') === lang), [allLessons, lang]);
   const decks = useMemo(() => lessonDecks(lessons), [lessons]);
   const diceModes = useMemo(() => lessonDiceModes(lessons), [lessons]);
 
@@ -45,7 +48,7 @@ export default function GamesPage() {
     <div className="mx-auto max-w-3xl">
       <h1 className="mb-4 text-xl font-bold">🎮 Игры</h1>
       <div className="mb-4 flex flex-wrap items-center gap-2">
-        {GAMES.map((g) => (
+        {GAMES.filter((g) => lang === 'en' || g.id !== 'dice' && (g.id !== 'cards' || decks.length > 0)).map((g) => (
           <button
             key={g.id}
             type="button"
@@ -85,7 +88,7 @@ export default function GamesPage() {
       {game === 'speak' && <SpeakPractice key={topicId} items={items} />}
       {game === 'wordbank' && <WordBankGame key={topicId} items={items} />}
       {/* key: lessons load after the first render — start again once their decks arrive */}
-      {game === 'cards' && <QuestionCards key={decks.map((d) => d.id).join()} decks={decks} />}
+      {game === 'cards' && <QuestionCards key={decks.map((d) => d.id).join()} decks={decks} only={lang !== 'en'} />}
       {game === 'dice' && <DiceGame key={diceModes.map((m) => m.id).join()} items={items} modes={diceModes} />}
     </div>
   );

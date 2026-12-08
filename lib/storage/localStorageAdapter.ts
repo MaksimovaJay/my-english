@@ -1,10 +1,11 @@
 import { StorageAdapter } from './types';
+import { profileCollection } from '@/lib/profile';
 
 const PREFIX = 'mjay-english:';
 
 function readCollection<T>(collection: string): T[] {
   if (typeof window === 'undefined') return [];
-  const raw = window.localStorage.getItem(PREFIX + collection);
+  const raw = window.localStorage.getItem(PREFIX + profileCollection(collection));
   if (!raw) return [];
   try {
     return JSON.parse(raw) as T[];
@@ -15,7 +16,7 @@ function readCollection<T>(collection: string): T[] {
 
 function writeCollection<T>(collection: string, items: T[]): void {
   if (typeof window === 'undefined') return;
-  window.localStorage.setItem(PREFIX + collection, JSON.stringify(items));
+  window.localStorage.setItem(PREFIX + profileCollection(collection), JSON.stringify(items));
 }
 
 export const localStorageAdapter: StorageAdapter = {

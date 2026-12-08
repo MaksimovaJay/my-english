@@ -10,7 +10,7 @@ interface ListenButtonProps {
   className?: string;
 }
 
-export function ListenButton({ text, lang = 'en-US', className }: ListenButtonProps) {
+export function ListenButton({ text, lang, className }: ListenButtonProps) {
   if (!isSpeechSupported()) return null;
 
   return (

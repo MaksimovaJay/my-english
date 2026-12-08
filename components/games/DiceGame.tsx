@@ -1,5 +1,6 @@
 'use client';
 
+import { profileKey } from '@/lib/profile';
 import { useEffect, useRef, useState } from 'react';
 import { VocabItem } from '@/types/models';
 import {
@@ -49,7 +50,7 @@ function DieFace({ value, rolling }: { value: number | null; rolling: boolean })
 
 function loadCustomDice(): [Die, Die] {
   try {
-    const saved = JSON.parse(window.localStorage.getItem(CUSTOM_DICE_KEY) ?? 'null');
+    const saved = JSON.parse(window.localStorage.getItem(profileKey(CUSTOM_DICE_KEY)) ?? 'null');
     if (Array.isArray(saved) && saved.length === 2) return saved as [Die, Die];
   } catch {
     /* broken save → start over */
@@ -128,7 +129,7 @@ export function DiceGame({ items, random = Math.random, modes: extra = [], only 
       const next = prev.map((die, di) =>
         di === d ? { ...die, faces: die.faces.map((face, fi) => (fi === f ? { label } : face)) } : die,
       ) as [Die, Die];
-      window.localStorage.setItem(CUSTOM_DICE_KEY, JSON.stringify(next));
+      window.localStorage.setItem(profileKey(CUSTOM_DICE_KEY), JSON.stringify(next));
       return next;
     });
   }
@@ -136,7 +137,7 @@ export function DiceGame({ items, random = Math.random, modes: extra = [], only 
   function editName(d: 0 | 1, name: string) {
     setCustomDice((prev) => {
       const next = prev.map((die, di) => (di === d ? { ...die, name } : die)) as [Die, Die];
-      window.localStorage.setItem(CUSTOM_DICE_KEY, JSON.stringify(next));
+      window.localStorage.setItem(profileKey(CUSTOM_DICE_KEY), JSON.stringify(next));
       return next;
     });
   }

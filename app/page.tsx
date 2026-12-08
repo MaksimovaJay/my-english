@@ -5,6 +5,9 @@ import { newThisWeek } from '@/lib/learning/topics';
 import { useTopicContents } from '@/components/topics/useTopicContents';
 import { DailyPlan } from '@/components/home/DailyPlan';
 import { WordOfDay } from '@/components/home/WordOfDay';
+import { LanguageSwitch } from '@/components/layout/LanguageSwitch';
+import { ProfileSwitch } from '@/components/layout/ProfileSwitch';
+import { PROFILES, useProfileStore } from '@/lib/profile';
 
 function greeting(): string {
   const hour = new Date().getHours();
@@ -15,10 +18,12 @@ function greeting(): string {
 
 export default function HomePage() {
   const fresh = newThisWeek(useTopicContents());
+  const profile = useProfileStore((s) => s.profile);
 
   return (
     <div className="mx-auto flex max-w-xl flex-col gap-4 text-center">
-      <h1 className="text-3xl font-extrabold">{greeting()}, <span className="text-gradient">MJay</span> 👋</h1>
+      <div className="flex flex-wrap justify-center gap-2">`n        <ProfileSwitch />`n        <LanguageSwitch />`n      </div>
+      <h1 className="text-3xl font-extrabold">{greeting()}, <span className="text-gradient">{profile === 'jay' ? 'MJay' : PROFILES[profile].name}</span> 👋</h1>
       <DailyPlan />
       <WordOfDay />
 

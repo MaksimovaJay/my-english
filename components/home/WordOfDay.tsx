@@ -1,12 +1,12 @@
 'use client';
 
-import { useWordsStore } from '@/lib/storage/wordsStore';
+import { useLangVocab } from '@/components/topics/useTopicContents';
 import { wordOfDay } from '@/lib/learning/plan';
 import { toISODate } from '@/lib/learning/date';
 import { ListenButton } from '@/components/shared/ListenButton';
 
 export function WordOfDay() {
-  const word = wordOfDay(useWordsStore((s) => s.items), toISODate(new Date()));
+  const word = wordOfDay(useLangVocab().words, toISODate(new Date()));
   if (!word) return null;
   return (
     <section className="card p-4 text-left">

@@ -6,6 +6,7 @@ import { updateReviewState } from '@/lib/learning/review';
 import { Flashcard } from './Flashcard';
 import { useSettingsStore } from '@/lib/storage/settingsStore';
 import { cn } from '@/lib/utils';
+import { useLang } from '@/lib/learning/language';
 
 interface FlashcardDeckProps {
   items: VocabItem[];
@@ -23,6 +24,7 @@ export function FlashcardDeck({ items, onUpdateItem }: FlashcardDeckProps) {
   const deck = items.filter((i) => !i.review.mastered || masteredNow.has(i.id));
   const queue = [...deck, ...retry];
   const [direction, setDirection] = useState<'en-ru' | 'ru-en'>('en-ru');
+  const { flag } = useLang();
   const [patches, setPatches] = useState<Record<string, Partial<VocabItem>>>({});
 
   const undo = lastMastered && (
@@ -61,13 +63,13 @@ export function FlashcardDeck({ items, onUpdateItem }: FlashcardDeckProps) {
           className={cn('rounded-full border px-3 py-1 text-xs', direction === 'en-ru' && 'bg-gradient-to-r from-violet-600 to-pink-500 shadow-md shadow-pink-500/20 hover:brightness-110 text-white')}
           onClick={() => setDirection('en-ru')}
         >
-          🇬🇧 → 🇷🇺
+          {flag} → 🇷🇺
         </button>
         <button
           className={cn('rounded-full border px-3 py-1 text-xs', direction === 'ru-en' && 'bg-gradient-to-r from-violet-600 to-pink-500 shadow-md shadow-pink-500/20 hover:brightness-110 text-white')}
           onClick={() => setDirection('ru-en')}
         >
-          🇷🇺 → 🇬🇧
+          🇷🇺 → {flag}
         </button>
       </div>
       <Flashcard

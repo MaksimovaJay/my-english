@@ -1,5 +1,8 @@
 import { Phrase } from '@/types/models';
 import { createInitialReviewState } from '@/lib/learning/review';
+import { turkishPhrases } from './turkish';
+import { turkishLevel2Phrases } from './turkishLevel2';
+import { turkishLevel3Phrases } from './turkishLevel3';
 
 function p(partial: Omit<Phrase, 'id' | 'dateAdded' | 'review' | 'tags'> & { tags?: string[] }): Phrase {
   return {
@@ -84,4 +87,7 @@ export const seedPhrases: Phrase[] = [
   p({ english: 'I am from Kyrgyzstan.', translation: 'Я из Кыргызстана.', category: 'about-me' }),
   p({ english: 'I live in Kyrgyzstan.', translation: 'Я живу в Кыргызстане.', category: 'about-me' }),
   p({ english: 'He is 4 years old.', translation: 'Ему 4 года.', category: 'about-me' }),
+  ...turkishPhrases,
+  ...turkishLevel2Phrases,
+  ...turkishLevel3Phrases,
 ];

@@ -1,5 +1,8 @@
 import { Exercise, GrammarTopic } from '@/types/models';
 import { GRAMMAR_RULES } from './grammarRules';
+import { turkishGrammar } from './turkish';
+import { turkishLevel2Grammar } from './turkishLevel2';
+import { turkishLevel3Grammar } from './turkishLevel3';
 
 // Murphy, Essential Grammar in Use, Unit 11 (11.2–11.4). Shared by the was/were topic and ДЗ 1.
 export const unit11Exercises: Exercise[] = [
@@ -237,4 +240,7 @@ export const seedGrammarTopics: GrammarTopic[] = [
     practiceExercises: [],
     dateAdded: '2026-09-25',
   },
+  ...turkishGrammar,
+  ...turkishLevel2Grammar,
+  ...turkishLevel3Grammar,
 ];

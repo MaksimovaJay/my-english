@@ -1,6 +1,9 @@
 import { Word } from '@/types/models';
 import { createInitialReviewState } from '@/lib/learning/review';
 import { seedExtraWords } from './extraWords';
+import { turkishWords } from './turkish';
+import { turkishLevel2Words } from './turkishLevel2';
+import { turkishLevel3Words } from './turkishLevel3';
 
 function w(partial: Omit<Word, 'id' | 'dateAdded' | 'review' | 'tags'> & { tags?: string[] }): Word {
   return {
@@ -152,4 +155,7 @@ export const seedWords: Word[] = [
   w({ english: 'spend', translation: 'тратить / проводить (время)', ipa: 'spend', ruPronunciation: 'спэнд', example: 'Where do you usually spend your holidays?', exampleTranslation: 'Где ты обычно проводишь отпуск?', notes: 'spend money — тратить деньги; spend time — проводить время. Прошедшее: spent.', category: 'holidays' }),
   w({ english: 'favorite', translation: 'любимый', ipa: 'ˈfeɪvərɪt', ruPronunciation: 'фЭйворит', example: 'What is your favorite season?', exampleTranslation: 'Какое твоё любимое время года?', notes: 'про всё, кроме людей: favorite food, favorite city. В британском написании — favourite.', category: 'holidays' }),
   w({ english: 'would you like', translation: 'ты бы хотел(а)? / не хотите ли? (очень вежливо)', ipa: 'wʊd juː laɪk', ruPronunciation: 'вуд ю лайк', example: 'Would you like some tea?', exampleTranslation: 'Не хотите ли чаю?', notes: 'вежливая замена do you want: Would you like + существительное / + to + глагол', category: 'holidays' }),  ...seedExtraWords,
+  ...turkishWords,
+  ...turkishLevel2Words,
+  ...turkishLevel3Words,
 ];

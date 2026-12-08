@@ -94,12 +94,14 @@ export function newTaskWords(text: string, known: Set<string>): string[] {
   return [...found.entries()].filter(([, lower]) => lower).map(([w]) => w);
 }
 
+import { LANGS, currentLang } from './language';
+
 export const TRANSLATE_URL = 'https://api.mymemory.translated.net/get';
 
 /** English → Russian through a free online translator; null when it is unreachable or gives nothing. */
 export async function translateEnRu(text: string, fetchFn: typeof fetch = fetch): Promise<string | null> {
   try {
-    const res = await fetchFn(`${TRANSLATE_URL}?q=${encodeURIComponent(text)}&langpair=en|ru`);
+    const res = await fetchFn(`${TRANSLATE_URL}?q=${encodeURIComponent(text)}&langpair=${LANGS[currentLang()].translate}|ru`);
     if (!res.ok) return null;
     const json = (await res.json()) as { responseData?: { translatedText?: string } };
     const out = json.responseData?.translatedText?.trim();

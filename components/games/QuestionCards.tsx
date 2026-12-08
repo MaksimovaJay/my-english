@@ -1,5 +1,6 @@
 'use client';
 
+import { profileKey } from '@/lib/profile';
 import { useEffect, useMemo, useState } from 'react';
 import { ListenButton } from '@/components/shared/ListenButton';
 import { CUSTOM_DECK_ID, CUSTOM_DECK_KEY, QUESTION_DECKS, QuestionDeck, deckOrder, parseQuestions } from '@/lib/learning/questionCards';
@@ -42,7 +43,7 @@ export function QuestionCards({ random = Math.random, decks: extra = [], only = 
   const [pos, setPos] = useState(-1); // index into order of the card on the table; -1 = none drawn yet
 
   useEffect(() => {
-    const saved = window.localStorage.getItem(CUSTOM_DECK_KEY) ?? '';
+    const saved = window.localStorage.getItem(profileKey(CUSTOM_DECK_KEY)) ?? '';
     setCustomText(saved);
     setDraft(saved);
   }, []);
@@ -69,7 +70,7 @@ export function QuestionCards({ random = Math.random, decks: extra = [], only = 
   }
 
   function saveCustom() {
-    window.localStorage.setItem(CUSTOM_DECK_KEY, draft);
+    window.localStorage.setItem(profileKey(CUSTOM_DECK_KEY), draft);
     setCustomText(draft);
     setEditing(false);
     setPos(-1);

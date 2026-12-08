@@ -21,6 +21,7 @@ export interface LessonInput {
   games: GameId[];
   questions?: string; // one per line
   dice?: LessonDice;
+  lang?: Lesson['lang'];
   sentences?: string; // «sentence = перевод» per line
   ignoredTaskWords?: string[];
 }
@@ -154,6 +155,7 @@ export function buildLesson(input: LessonInput, number: number): Lesson {
   const id = generateId();
   return {
     id,
+    ...(input.lang && input.lang !== 'en' && { lang: input.lang }),
     number,
     title,
     date: input.date,
@@ -191,7 +193,7 @@ function topicExercises(exercises: Exercise[]): Exercise[] {
 function lessonTopic(lesson: Lesson, topics: Topic[]): { topic: (TopicDoc & Topic) | null; topicId: string } {
   const existing = lesson.topicId ? topics.find((t) => t.id === lesson.topicId) : undefined;
   if (existing) return { topic: null, topicId: existing.id };
-  const topic = newTopicDoc({ title: lesson.title, emoji: '🎓', group: 'class' }, topics);
+  const topic = newTopicDoc({ title: lesson.title, emoji: '🎓', group: 'class', lang: lesson.lang }, topics);
   return { topic, topicId: topic.id };
 }
 

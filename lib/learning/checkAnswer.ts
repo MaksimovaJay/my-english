@@ -3,6 +3,9 @@ import { FillBlankItem, MultipleChoiceItem } from '@/types/models';
 export function normalizeAnswer(input: string): string {
   return input
     .trim()
+    // Turkish dotted capital İ lowercases to "i̇" by default; keep it a plain "i"
+    .replace(/İ/g, 'i')
+    .replace(/I/g, (m, i, s: string) => (/[çğışöüÇĞŞÖÜ]/.test(s) ? 'ı' : m))
     .toLowerCase()
     .replace(/[‘’`]/g, "'")
     .replace(/[.?!]+$/, '')

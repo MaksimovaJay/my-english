@@ -9,6 +9,7 @@ import { ListenButton } from '@/components/shared/ListenButton';
 import { practiceWeight, pickWeighted } from '@/lib/learning/weighting';
 import { useAutoAdvance } from './useAutoAdvance';
 import { cn } from '@/lib/utils';
+import { LANGS, currentLang } from '@/lib/learning/language';
 
 interface SpeakPracticeProps {
   items: VocabItem[];
@@ -47,7 +48,7 @@ export function SpeakPractice({ items, random = Math.random, recognizer = browse
   async function listen() {
     setState('listening');
     try {
-      const alternatives = await recognizer('en-US');
+      const alternatives = await recognizer(LANGS[currentLang()].speech);
       if (isSpokenMatch(alternatives, target!.english)) {
         setState('right');
         recordGameCorrect();

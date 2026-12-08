@@ -1,4 +1,7 @@
 import { Topic } from '@/types/models';
+import { TURKISH_TOPICS } from './turkish';
+import { TURKISH_LEVEL2_TOPICS } from './turkishLevel2';
+import { TURKISH_LEVEL3_TOPICS } from './turkishLevel3';
 
 // Words and phrases join a topic via `category === topic.id`; grammar via `topicId`.
 export const TOPICS: Topic[] = [
@@ -27,6 +30,11 @@ export const TOPICS: Topic[] = [
   { id: 'colors', title: 'Цвета', emoji: '🎨', group: 'extra', order: 104 },
   { id: 'family', title: 'Семья', emoji: '👨‍👩‍👧', group: 'extra', order: 105 },
   { id: 'food', title: 'Еда и напитки', emoji: '🍎', group: 'extra', order: 106 },
+
+  // Türkçe (lang: 'tr'): shown when Turkish is switched on
+  ...TURKISH_TOPICS,
+  ...TURKISH_LEVEL2_TOPICS,
+  ...TURKISH_LEVEL3_TOPICS,
 ];
 
 export const OTHER_TOPIC: Topic = { id: 'other', title: 'Другое', emoji: '📦', group: 'class', order: 999 };

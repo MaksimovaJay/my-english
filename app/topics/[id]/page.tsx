@@ -18,6 +18,7 @@ import { topicCountsLine } from '@/components/topics/TopicCard';
 import { GrammarTopicCard } from '@/components/grammar/GrammarTopicCard';
 import { ExerciseRunner } from '@/components/exercises/ExerciseRunner';
 import { cn } from '@/lib/utils';
+import { LANGS } from '@/lib/learning/language';
 
 type Tab = 'words' | 'phrases' | 'rule' | 'exercises';
 
@@ -76,12 +77,13 @@ export default function TopicPage() {
             setEditingTopic(false);
           }}
           onDelete={
-            topic.id === 'my-words'
+            topic.id === LANGS[topic.lang ?? 'en'].myWordsTopic
               ? undefined
               : () => {
                   // Nothing is lost: the topic's words and phrases move to «Мои слова» (marked as edited so seed updates keep them there).
-                  words.forEach((w) => useWordsStore.getState().update({ ...w, category: 'my-words', edited: true }));
-                  phrases.forEach((p) => usePhrasesStore.getState().update({ ...p, category: 'my-words', edited: true }));
+                  const mine = LANGS[topic.lang ?? 'en'].myWordsTopic;
+                  words.forEach((w) => useWordsStore.getState().update({ ...w, category: mine, edited: true }));
+                  phrases.forEach((p) => usePhrasesStore.getState().update({ ...p, category: mine, edited: true }));
                   const existing = topicDocs.find((d) => d.id === topic.id);
                   const store = useTopicsStore.getState();
                   if (existing?.custom) store.remove(topic.id);

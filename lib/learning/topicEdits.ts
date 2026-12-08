@@ -13,6 +13,7 @@ export interface TopicDoc {
   order?: number;
   hidden?: boolean;
   custom?: boolean;
+  lang?: Topic['lang'];
 }
 
 export function effectiveTopics(base: Topic[], docs: TopicDoc[]): Topic[] {
@@ -20,7 +21,7 @@ export function effectiveTopics(base: Topic[], docs: TopicDoc[]): Topic[] {
   const builtIn = base.map((t) => ({ topic: t, doc: byId.get(t.id) }));
   const custom = docs
     .filter((d) => d.custom && !base.some((t) => t.id === d.id))
-    .map((d) => ({ topic: { id: d.id, title: d.title ?? 'Без названия', emoji: d.emoji ?? '📁', group: d.group ?? 'class', order: d.order ?? 500 }, doc: d }));
+    .map((d) => ({ topic: { id: d.id, title: d.title ?? 'Без названия', emoji: d.emoji ?? '📁', group: d.group ?? 'class', order: d.order ?? 500, ...(d.lang && { lang: d.lang }) }, doc: d }));
   return [...builtIn, ...custom]
     .filter(({ doc }) => !doc?.hidden)
     .map(({ topic, doc }) => ({
@@ -32,8 +33,8 @@ export function effectiveTopics(base: Topic[], docs: TopicDoc[]): Topic[] {
     .sort((a, b) => a.order - b.order);
 }
 
-export function newTopicDoc(input: { title: string; emoji: string; group: Topic['group'] }, topics: Topic[]): TopicDoc & Topic {
-  const inGroup = topics.filter((t) => t.group === input.group).map((t) => t.order);
+export function newTopicDoc(input: { title: string; emoji: string; group: Topic['group']; lang?: Topic['lang'] }, topics: Topic[]): TopicDoc & Topic {
+  const inGroup = topics.filter((t) => t.group === input.group && (t.lang ?? 'en') === (input.lang ?? 'en')).map((t) => t.order);
   return {
     id: `topic-${generateId()}`,
     title: input.title.trim(),
@@ -41,5 +42,6 @@ export function newTopicDoc(input: { title: string; emoji: string; group: Topic[
     group: input.group,
     order: (inGroup.length ? Math.max(...inGroup) : input.group === 'class' ? 0 : 100) + 1,
     custom: true,
+    ...(input.lang && input.lang !== 'en' && { lang: input.lang }),
   };
 }

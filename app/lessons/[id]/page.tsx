@@ -12,6 +12,7 @@ import { useGrammarStore } from '@/lib/storage/grammarStore';
 import { useTopicsStore } from '@/lib/storage/topicsStore';
 import { applyLessonEdits, completeLesson, LessonInput, lessonDeletion, lessonPages, lessonToInput } from '@/lib/learning/lessons';
 import { pluralRu } from '@/lib/utils';
+import { LANGS } from '@/lib/learning/language';
 import { createInitialReviewState } from '@/lib/learning/review';
 import { isQuotaError, QUOTA_MESSAGE } from '@/lib/learning/images';
 import { useTopics } from '@/components/topics/useTopicContents';
@@ -110,8 +111,9 @@ export default function LessonPage() {
     if (plan.grammarId && useGrammarStore.getState().items.some((g) => g.id === plan.grammarId)) useGrammarStore.getState().remove(plan.grammarId);
     if (plan.topicId) {
       // Words the learner moved into this topic by hand were not created by the lesson: keep them in «Мои слова».
-      useWordsStore.getState().items.filter((w) => w.category === plan.topicId).forEach((w) => useWordsStore.getState().update({ ...w, category: 'my-words', edited: true }));
-      usePhrasesStore.getState().items.filter((p) => p.category === plan.topicId).forEach((p) => usePhrasesStore.getState().update({ ...p, category: 'my-words', edited: true }));
+      const mine = LANGS[lesson!.lang ?? 'en'].myWordsTopic;
+      useWordsStore.getState().items.filter((w) => w.category === plan.topicId).forEach((w) => useWordsStore.getState().update({ ...w, category: mine, edited: true }));
+      usePhrasesStore.getState().items.filter((p) => p.category === plan.topicId).forEach((p) => usePhrasesStore.getState().update({ ...p, category: mine, edited: true }));
       if (useTopicsStore.getState().items.some((d) => d.id === plan.topicId)) useTopicsStore.getState().remove(plan.topicId);
     }
     useLessonsStore.getState().remove(lesson!.id);

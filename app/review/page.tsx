@@ -8,6 +8,8 @@ import { FlashcardDeck } from '@/components/flashcards/FlashcardDeck';
 import { VocabItem } from '@/types/models';
 import { cn } from '@/lib/utils';
 import { TopicPractice } from '@/components/topics/TopicPractice';
+import { useLangVocab } from '@/components/topics/useTopicContents';
+import { useLanguageStore } from '@/lib/learning/language';
 import { ExerciseRunner } from '@/components/exercises/ExerciseRunner';
 import { useHomeworkStore } from '@/lib/storage/homeworkStore';
 import { homeworkMistakes } from '@/lib/learning/homework';
@@ -15,13 +17,14 @@ import { homeworkMistakes } from '@/lib/learning/homework';
 type Tab = 'due' | 'mistakes' | 'all';
 
 export default function ReviewPage() {
-  const words = useWordsStore((s) => s.items);
-  const phrases = usePhrasesStore((s) => s.items);
+  const { words, phrases } = useLangVocab();
+  const allWords = useWordsStore((s) => s.items);
   const wordsHydrated = useWordsStore((s) => s.hydrated);
   const phrasesHydrated = usePhrasesStore((s) => s.hydrated);
   const updateWord = useWordsStore((s) => s.update);
   const updatePhrase = usePhrasesStore((s) => s.update);
   const [tab, setTab] = useState<Tab>('due');
+  const lang = useLanguageStore((s) => s.lang);
   const homeworks = useHomeworkStore((s) => s.items);
   const hwMistakes = useMemo(() => homeworkMistakes(homeworks), [homeworks]);
 
@@ -36,15 +39,15 @@ export default function ReviewPage() {
   // don't freeze on an empty pre-hydration queue).
   const hydrated = wordsHydrated && phrasesHydrated;
   const [queue, setQueue] = useState<VocabItem[]>(() => getDueItems(all));
-  const [snapshotKey, setSnapshotKey] = useState(`${tab}:${hydrated}`);
-  const currentKey = `${tab}:${hydrated}`;
+  const [snapshotKey, setSnapshotKey] = useState(`${tab}:${hydrated}:${lang}`);
+  const currentKey = `${tab}:${hydrated}:${lang}`;
   if (currentKey !== snapshotKey) {
     setSnapshotKey(currentKey);
     setQueue(tab === 'mistakes' ? getMistakeSorted(all) : getDueItems(all));
   }
 
   function handleUpdate(item: VocabItem) {
-    if (words.some((w) => w.id === item.id)) updateWord(item);
+    if (allWords.some((w) => w.id === item.id)) updateWord(item);
     else updatePhrase(item);
   }
 
@@ -67,7 +70,7 @@ export default function ReviewPage() {
       ) : (
         <FlashcardDeck key={currentKey} items={queue} onUpdateItem={handleUpdate} />
       )}
-      {tab === 'mistakes' && hwMistakes.length > 0 && (
+      {tab === 'mistakes' && lang === 'en' && hwMistakes.length > 0 && (
         <section className="mt-8 border-t pt-4">
           <h2 className="mb-1 text-lg font-semibold">📝 Из домашки</h2>
           <p className="mb-3 text-sm text-gray-500">Задания, где была ошибка. Здесь их можно пройти ещё раз — сама домашка не изменится.</p>

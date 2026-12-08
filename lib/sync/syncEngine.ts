@@ -1,8 +1,10 @@
 import { DocChange, onDocChange, syncedCollections } from './changes';
 import { Remote, RemoteDoc } from './remote';
 import { useSyncStatus } from './syncStatus';
+import { profileCollection } from '@/lib/profile';
 
-const PENDING_KEY = 'mjay-english:pending';
+/** Unsent changes, kept per person. */
+const pendingKey = () => 'mjay-english:' + profileCollection('pending');
 
 interface PendingOp {
   collection: string;
@@ -14,7 +16,7 @@ type Pending = Record<string, PendingOp>; // key = collection/id; the latest loc
 
 function loadPending(): Pending {
   try {
-    return JSON.parse(window.localStorage.getItem(PENDING_KEY) ?? '{}') as Pending;
+    return JSON.parse(window.localStorage.getItem(pendingKey()) ?? '{}') as Pending;
   } catch {
     return {};
   }
@@ -45,7 +47,7 @@ export function createSyncEngine({ remote, collections, debounceMs = 600, retryM
 
   function savePending() {
     try {
-      window.localStorage.setItem(PENDING_KEY, JSON.stringify(pending));
+      window.localStorage.setItem(pendingKey(), JSON.stringify(pending));
     } catch {
       // storage full: the queue still lives in memory for this session
     }

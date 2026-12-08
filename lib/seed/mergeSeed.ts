@@ -8,6 +8,7 @@ import { seedGrammarTopics } from './grammar';
 import { seedHomeworks } from './homework';
 import { localStorageAdapter } from '@/lib/storage/localStorageAdapter';
 import { emitDocChange, registerCollection } from '@/lib/sync/changes';
+import { currentProfile } from '@/lib/profile';
 
 // Which seed items this learner has already received, synced across devices as meta/seed-seen.
 interface SeenRecord {
@@ -26,6 +27,7 @@ function readSeen(): Set<string> {
   if (typeof window === 'undefined') return new Set();
   const record = localStorageAdapter.get<SeenRecord>('meta', 'seed-seen');
   if (record) return new Set(record.ids);
+  if (currentProfile() !== 'jay') return new Set(); // the legacy list is Jay's (from before profiles)
   try {
     const raw = window.localStorage.getItem(LEGACY_SEEN_KEY); // before sync, kept outside the collections
     return new Set(raw ? (JSON.parse(raw) as string[]) : []);

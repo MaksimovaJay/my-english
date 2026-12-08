@@ -89,6 +89,8 @@ export interface Topic {
   title: string;
   emoji: string;
   group: 'class' | 'extra'; // 'class' = пройдено на уроках, 'extra' = новое / не изученное
+  lang?: 'en' | 'tr'; // the language being learned (English when absent)
+  level?: number; // step of a self-study course (Turkish): «Уровень 1», «Уровень 2»…
   order: number;
 }
 
@@ -149,6 +151,7 @@ export interface LessonDice {
 /** «Урок»: prepared by the teacher; on completion its material moves into a topic. */
 export interface Lesson {
   id: string;
+  lang?: 'en' | 'tr'; // English when absent
   number: number; // Урок N
   title: string;
   date: string; // YYYY-MM-DD
