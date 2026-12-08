@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import { MatchingGame } from '@/components/games/MatchingGame';
 import { FloatingWords } from '@/components/games/FloatingWords';
 import { SentenceBuilder } from '@/components/games/SentenceBuilder';
@@ -8,10 +8,14 @@ import { LetterGuess } from '@/components/games/LetterGuess';
 import { TimedQuiz } from '@/components/games/TimedQuiz';
 import { SpeakPractice } from '@/components/exercises/SpeakPractice';
 import { WordBankGame } from '@/components/games/WordBankGame';
+import { QuestionCards } from '@/components/games/QuestionCards';
+import { DiceGame } from '@/components/games/DiceGame';
+import { useLessonsStore } from '@/lib/storage/lessonsStore';
+import { lessonDecks, lessonDiceModes } from '@/lib/learning/lessonGames';
 import { useTopicContents } from '@/components/topics/useTopicContents';
 import { cn } from '@/lib/utils';
 
-type Game = 'matching' | 'floating' | 'sentence' | 'wordbank' | 'letters' | 'timed' | 'speak';
+type Game = 'matching' | 'floating' | 'sentence' | 'wordbank' | 'letters' | 'timed' | 'speak' | 'cards' | 'dice';
 
 const GAMES: { id: Game; label: string }[] = [
   { id: 'matching', label: '🔗 Найди пару' },
@@ -21,6 +25,8 @@ const GAMES: { id: Game; label: string }[] = [
   { id: 'letters', label: '🔤 Буквы' },
   { id: 'timed', label: '⏱ На время' },
   { id: 'speak', label: '🎤 Скажи' },
+  { id: 'cards', label: '🃏 Карты-вопросы' },
+  { id: 'dice', label: '🎲 Кубики' },
 ];
 
 export default function GamesPage() {
@@ -28,6 +34,9 @@ export default function GamesPage() {
   const [game, setGame] = useState<Game>('matching');
   const [topicId, setTopicId] = useState('all');
   const [round, setRound] = useState(0);
+  const lessons = useLessonsStore((s) => s.items);
+  const decks = useMemo(() => lessonDecks(lessons), [lessons]);
+  const diceModes = useMemo(() => lessonDiceModes(lessons), [lessons]);
 
   const selected = contents.filter((c) => topicId === 'all' || c.topic.id === topicId);
   const items = selected.flatMap((c) => [...c.words, ...c.phrases]);
@@ -75,6 +84,9 @@ export default function GamesPage() {
       {game === 'timed' && <TimedQuiz key={topicId} items={items} />}
       {game === 'speak' && <SpeakPractice key={topicId} items={items} />}
       {game === 'wordbank' && <WordBankGame key={topicId} items={items} />}
+      {/* key: lessons load after the first render — start again once their decks arrive */}
+      {game === 'cards' && <QuestionCards key={decks.map((d) => d.id).join()} decks={decks} />}
+      {game === 'dice' && <DiceGame key={diceModes.map((m) => m.id).join()} items={items} modes={diceModes} />}
     </div>
   );
 }

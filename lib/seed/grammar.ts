@@ -1,4 +1,5 @@
 import { Exercise, GrammarTopic } from '@/types/models';
+import { GRAMMAR_RULES } from './grammarRules';
 
 // Murphy, Essential Grammar in Use, Unit 11 (11.2–11.4). Shared by the was/were topic and ДЗ 1.
 export const unit11Exercises: Exercise[] = [
@@ -51,9 +52,8 @@ export const seedGrammarTopics: GrammarTopic[] = [
     id: 'seed-grammar-to-be-present',
     topicId: 'pronouns-to-be',
     title: 'to be: am / is / are',
-    explanation:
-      'Единственное число (один человек или предмет):\nI am — я\nyou are — ты\nhe is — он · she is — она · it is — оно / это\n\nМножественное число (несколько):\nwe are — мы\nyou are — вы\nthey are — они\n\nЗапомни: am — только с I; is — с одним (he / she / it); are — со всеми во множественном числе.\nyou всегда с are — и «ты» (один), и «вы» (несколько).',
-    examples: ['I am at home.', 'He is 4 years old.', 'We are from Kyrgyzstan.'],
+    explanation: GRAMMAR_RULES['seed-grammar-to-be-present'],
+    examples: ['I am at home. — Я дома.', 'He is 4 years old. — Ему 4 года.', 'We are from Kyrgyzstan. — Мы из Кыргызстана.', 'Are you tired? — Ты устала?', "She isn't at home. — Её нет дома."],
     practiceExercises: [
       {
         id: 'seed-grammar-to-be-present-ex1',
@@ -74,9 +74,8 @@ export const seedGrammarTopics: GrammarTopic[] = [
     id: 'seed-grammar-was-were',
     topicId: 'was-were',
     title: 'was / were (прошедшее время to be)',
-    explanation:
-      'was — с I / he / she / it.\nwere — с you / we / they.\n\nwasn\'t = was not\nweren\'t = were not\n\nВ вопросе was/were ставится перед подлежащим: Why were you late? Was your exam difficult?',
-    examples: ['I was hungry.', 'She was in the USA.', "You weren't there.", "They weren't ready.", 'Why were you late this morning?'],
+    explanation: GRAMMAR_RULES['seed-grammar-was-were'],
+    examples: ['I was hungry. — Я была голодная.', 'She was in the USA. — Она была в США.', "You weren't there. — Тебя там не было.", "They weren't ready. — Они не были готовы.", 'Why were you late this morning? — Почему ты опоздала сегодня утром?', 'Was the weather hot or cold? — Погода была жаркой или холодной?'],
     practiceExercises: unit11Exercises,
     dateAdded: '2026-09-25',
   },
@@ -84,9 +83,8 @@ export const seedGrammarTopics: GrammarTopic[] = [
     id: 'seed-grammar-there-is-are',
     topicId: 'there-is-are',
     title: 'There is / There are',
-    explanation:
-      'There is + один предмет.\nThere are + несколько предметов.\n\nThere isn\'t — нет одного предмета.\nThere aren\'t — нет нескольких предметов.\n\nIs there ...? / Are there ...? — Есть ли ...?',
-    examples: ['There is a chair.', 'There are two chairs.', "There isn't a chair.", "There aren't any chairs.", 'Is there a sofa?', 'Are there any chairs?'],
+    explanation: GRAMMAR_RULES['seed-grammar-there-is-are'],
+    examples: ['There is a chair. — Есть стул.', 'There are two chairs. — Есть два стула.', "There isn't a chair. — Стула нет.", "There aren't any chairs. — Стульев нет.", 'Is there a sofa? — Есть ли диван?', 'Are there any chairs? — Есть ли стулья?'],
     practiceExercises: [
       {
         id: 'seed-grammar-there-is-are-ex1',
@@ -107,8 +105,8 @@ export const seedGrammarTopics: GrammarTopic[] = [
     id: 'seed-grammar-some-any',
     topicId: 'there-is-are',
     title: 'some / any',
-    explanation: 'some — обычно в утверждениях.\nany — часто в вопросах и отрицаниях.',
-    examples: ['There are some chairs.', 'Are there any chairs?', "There aren't any chairs."],
+    explanation: GRAMMAR_RULES['seed-grammar-some-any'],
+    examples: ['There are some chairs. — Есть несколько стульев.', 'Are there any chairs? — Есть ли стулья?', "There aren't any chairs. — Стульев нет.", 'Would you like some tea? — Хотите чаю?'],
     practiceExercises: [
       {
         id: 'seed-grammar-some-any-ex1',
@@ -127,9 +125,8 @@ export const seedGrammarTopics: GrammarTopic[] = [
     id: 'seed-grammar-can',
     topicId: 'can',
     title: "can / can't",
-    explanation:
-      "can / can't + глагол без to.\n\nI can swim. — Я умею плавать.\nI can't drive. — Я не умею водить.\n\nВопрос и просьба: Can you ...?",
-    examples: ['Can you swim?', 'Can you help me, please?', 'Can you speak more slowly?', 'Can you wait a minute?'],
+    explanation: GRAMMAR_RULES['seed-grammar-can'],
+    examples: ['Can you swim? — Ты умеешь плавать?', 'Can you help me, please? — Можешь мне помочь, пожалуйста?', 'Can you speak more slowly? — Можете говорить помедленнее?', 'Can you wait a minute? — Можешь подождать минутку?', "I can't drive. — Я не умею водить."],
     practiceExercises: [
       {
         id: 'seed-grammar-can-ex1',
@@ -148,9 +145,8 @@ export const seedGrammarTopics: GrammarTopic[] = [
     id: 'seed-grammar-prepositions',
     topicId: 'prepositions',
     title: 'Предлоги места: in / on / under ...',
-    explanation:
-      'in — в / внутри\non — на\nunder — под\nin front of — перед\nnext to — рядом с\nopposite — напротив\naround — вокруг',
-    examples: ['The book is on the table.', 'The cat is under the table.', 'The sofa is in the living room.'],
+    explanation: GRAMMAR_RULES['seed-grammar-prepositions'],
+    examples: ['The book is on the table. — Книга на столе.', 'The cat is under the table. — Кошка под столом.', 'The sofa is in the living room. — Диван в гостиной.', 'The lamp is next to the bed. — Лампа рядом с кроватью.'],
     practiceExercises: [
       {
         id: 'seed-grammar-prepositions-ex1',
@@ -171,8 +167,8 @@ export const seedGrammarTopics: GrammarTopic[] = [
     id: 'seed-grammar-do-you',
     topicId: 'present-simple',
     title: 'Do you ...? (Present Simple)',
-    explanation: 'В вопросе Do you ...? используется базовая форма глагола (без -s и без to).\n\nОтветы: Yes, I do. / No, I don\'t. / No, I prefer tea.',
-    examples: ['Do you work?', 'Do you live in Bishkek?', 'Do you drink coffee?', 'No, I prefer tea.'],
+    explanation: GRAMMAR_RULES['seed-grammar-do-you'],
+    examples: ['Do you work? — Ты работаешь?', 'Do you live in Bishkek? — Ты живёшь в Бишкеке?', 'Do you drink coffee? — Ты пьёшь кофе?', 'No, I prefer tea. — Нет, я предпочитаю чай.', 'Does she like ice-cream? — Она любит мороженое?', "She doesn't like ice-cream. — Она не любит мороженое."],
     practiceExercises: [
       {
         id: 'seed-grammar-do-you-ex1',
@@ -190,8 +186,7 @@ export const seedGrammarTopics: GrammarTopic[] = [
     id: 'seed-grammar-where-word-order',
     topicId: 'directions',
     title: "I don't know where it is",
-    explanation:
-      'После where внутри предложения порядок слов как в утверждении: where + подлежащее + глагол.\n\n✔ I don\'t know where it is.\n✘ I don\'t know where is it.',
+    explanation: GRAMMAR_RULES['seed-grammar-where-word-order'],
     examples: ["I don't know where it is. — Я не знаю, где это."],
     practiceExercises: [
       {
@@ -206,11 +201,38 @@ export const seedGrammarTopics: GrammarTopic[] = [
     dateAdded: '2026-09-25',
   },
   {
-    id: 'seed-grammar-main-rules',
-    topicId: 'rules',
+    id: 'seed-grammar-would',
+    topicId: 'holidays',
+    title: 'Would you like…? / Would you rather…? / prefer',
+    explanation: GRAMMAR_RULES['seed-grammar-would'],
+    examples: [
+      'Would you like some tea? — Хотите чаю?',
+      'Would you like to go to the sea? — Хотела бы ты поехать на море?',
+      'Would you rather live by the sea or in the mountains? — Ты бы предпочла жить у моря или в горах?',
+      "I'd rather live by the sea. — Я бы предпочла жить у моря.",
+      'I prefer winter to summer. — Я предпочитаю зиму лету.',
+    ],
+    practiceExercises: [
+      {
+        id: 'seed-grammar-would-ex1',
+        type: 'multiple-choice',
+        instruction: 'Выберите правильный вариант.',
+        items: [
+          { question: 'Хотите чаю? (вежливо)', options: ['Would you like some tea?', 'Would you like any tea?', 'You would like tea?'], correctIndex: 0 },
+          { question: 'Would you like ___ to the sea?', options: ['go', 'to go', 'going'], correctIndex: 1 },
+          { question: 'Would you rather ___ by the sea or in the mountains?', options: ['to live', 'live', 'lives'], correctIndex: 1 },
+          { question: 'I prefer tea ___ coffee.', options: ['than', 'to', 'of'], correctIndex: 1 },
+          { question: 'What ___ of music do you like?', options: ['kind', 'kinds', 'kindly'], correctIndex: 0 },
+        ],
+      },
+    ],
+    dateAdded: '2026-12-08',
+  },
+  {
+    id: 'seed-grammar-main-rules',    topicId: 'rules',
     title: 'Главные правила (шпаргалка)',
     explanation:
-      "1) После can/can't — глагол без to.\n2) am — с I; is — с he/she/it; are — с you/we/they.\n3) В прошедшем: was — I/he/she/it; were — you/we/they.\n4) wasn't = was not; weren't = were not.\n5) There is — один предмет; There are — несколько.\n6) some — в утверждениях; any — в вопросах и отрицаниях.\n7) В вопросах Do you...? — базовая форма глагола.\n8) I don't know where it is — where + подлежащее + глагол.\n9) in = в, on = на, under = под; in front of, next to, opposite.",
+      "1) После can/can't — глагол без to.\n2) am — с I; is — с he/she/it; are — с you/we/they.\n3) В прошедшем: was — I/he/she/it; were — you/we/they.\n4) wasn't = was not; weren't = were not.\n5) There is — один предмет; There are — несколько.\n6) some — в утверждениях; any — в вопросах и отрицаниях.\n7) В вопросах Do you...? — базовая форма глагола.\n8) I don't know where it is — where + подлежащее + глагол.\n9) in = в, on = на, under = под; in front of, next to, opposite.\n10) Present Simple: he / she / it + глагол-s; вопрос Do / Does…?, отрицание don't / doesn't.\n11) Would you like…? — вежливое «хотите?»; Would you rather A or B? — что бы ты предпочла.\n12) usually / always / never — перед глаголом: I usually drink tea.",
     examples: [],
     practiceExercises: [],
     dateAdded: '2026-09-25',

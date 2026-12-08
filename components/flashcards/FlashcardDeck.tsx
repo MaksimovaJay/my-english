@@ -16,13 +16,43 @@ export function FlashcardDeck({ items, onUpdateItem }: FlashcardDeckProps) {
   const [index, setIndex] = useState(0);
   // Cards answered «Не знаю» come back once more at the end of this session.
   const [retry, setRetry] = useState<VocabItem[]>([]);
-  const queue = [...items, ...retry];
+  // Words sent away with «Next» this session stay in the queue (so positions don't shift);
+  // ones marked earlier are left out of flashcards altogether.
+  const [masteredNow, setMasteredNow] = useState<Set<string>>(new Set());
+  const [lastMastered, setLastMastered] = useState<{ item: VocabItem; index: number } | null>(null);
+  const deck = items.filter((i) => !i.review.mastered || masteredNow.has(i.id));
+  const queue = [...deck, ...retry];
   const [direction, setDirection] = useState<'en-ru' | 'ru-en'>('en-ru');
+  const [patches, setPatches] = useState<Record<string, Partial<VocabItem>>>({});
 
-  if (items.length === 0) return <p className="text-sm text-gray-500">Здесь пока нет карточек.</p>;
-  if (index >= queue.length) return <p className="text-lg font-medium">На сегодня всё! 🎉</p>;
+  const undo = lastMastered && (
+    <button
+      type="button"
+      className="text-xs text-violet-600 underline dark:text-pink-300"
+      onClick={() => {
+        onUpdateItem(lastMastered.item);
+        setIndex(lastMastered.index);
+        setLastMastered(null);
+      }}
+    >
+      ↩ Вернуть «{lastMastered.item.english}» в изучение
+    </button>
+  );
 
-  const current = queue[index];
+  if (deck.length === 0 && retry.length === 0) {
+    return <p className="text-sm text-gray-500">{items.length > 0 ? 'Все слова здесь уже выучены на 100% 🎉' : 'Здесь пока нет карточек.'}</p>;
+  }
+  if (index >= queue.length) {
+    return (
+      <div className="flex flex-col items-center gap-2">
+        <p className="text-lg font-medium">На сегодня всё! 🎉</p>
+        {undo}
+      </div>
+    );
+  }
+
+  // A translation typed in on the card is kept for this session too (the queue may be a snapshot).
+  const current = { ...queue[index], ...patches[queue[index].id] };
 
   return (
     <div className="flex flex-col items-center gap-4">
@@ -43,15 +73,26 @@ export function FlashcardDeck({ items, onUpdateItem }: FlashcardDeckProps) {
       <Flashcard
         item={current}
         direction={direction}
+        onSaveExampleTranslation={(exampleTranslation) => {
+          setPatches((p) => ({ ...p, [current.id]: { exampleTranslation } }));
+          onUpdateItem({ ...current, exampleTranslation });
+        }}
         onOutcome={(outcome) => {
           const updated = { ...current, review: updateReviewState(current.review, outcome) };
           onUpdateItem(updated);
           if (outcome === 'again') setRetry((r) => [...r, updated]);
+          if (outcome === 'mastered') {
+            setMasteredNow((s) => new Set(s).add(current.id));
+            setLastMastered({ item: current, index });
+          } else {
+            setLastMastered(null);
+          }
           useSettingsStore.getState().bumpDaily('reviewed');
           setIndex((i) => i + 1);
         }}
       />
       <p className="text-xs text-gray-400">{index + 1} / {queue.length}</p>
+      {undo}
     </div>
   );
 }

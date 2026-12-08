@@ -22,6 +22,12 @@ export const seedPhrases: Phrase[] = [
   p({ english: "We weren't at home.", translation: 'Нас не было дома.', category: 'was-were' }),
   p({ english: "They weren't ready.", translation: 'Они не были готовы.', category: 'was-were' }),
 
+  // Отдых и предпочтения
+  p({ english: 'Would you rather live by the sea or in the mountains?', translation: 'Ты бы предпочла жить у моря или в горах?', category: 'holidays' }),
+  p({ english: 'Would you like some tea?', translation: 'Не хотите ли чаю?', category: 'holidays' }),
+  p({ english: 'I would rather live by the sea.', translation: 'Я бы предпочла жить у моря.', category: 'holidays' }),
+  p({ english: 'What kind of food do you like?', translation: 'Какую еду ты любишь?', category: 'holidays' }),
+
   // Предлоги
   p({ english: 'The book is on the table.', translation: 'Книга на столе.', category: 'prepositions' }),
   p({ english: 'The cat is under the table.', translation: 'Кошка под столом.', category: 'prepositions' }),

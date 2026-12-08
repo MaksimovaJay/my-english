@@ -7,17 +7,20 @@ import { buildLesson, LessonInput, nextLessonNumber } from '@/lib/learning/lesso
 import { isQuotaError, QUOTA_MESSAGE } from '@/lib/learning/images';
 import { LessonForm } from '@/components/lessons/LessonForm';
 import { pluralRu } from '@/lib/utils';
+import { useTopics } from '@/components/topics/useTopicContents';
+import { commitLessonStudy, studiedEnglish } from '@/components/lessons/commitLesson';
 
 export default function LessonsPage() {
   const lessons = useLessonsStore((s) => s.items);
   const addLesson = useLessonsStore((s) => s.add);
   const [creating, setCreating] = useState(false);
+  const topics = useTopics();
   const sorted = [...lessons].sort((a, b) => b.date.localeCompare(a.date) || b.number - a.number);
 
   function save(input: LessonInput) {
-    const lesson = buildLesson(input, nextLessonNumber(lessons));
+    const built = buildLesson(input, nextLessonNumber(lessons));
     try {
-      addLesson(lesson);
+      addLesson(commitLessonStudy(built, topics));
     } catch (err) {
       throw isQuotaError(err) ? new Error(QUOTA_MESSAGE) : err;
     }
@@ -34,7 +37,7 @@ export default function LessonsPage() {
           </button>
         )}
       </div>
-      {creating && <LessonForm onSave={save} onCancel={() => setCreating(false)} />}
+      {creating && <LessonForm onSave={save} onCancel={() => setCreating(false)} knownEnglish={studiedEnglish()} />}
       {lessons.length === 0 && !creating && <p className="text-sm text-gray-500">Уроков пока нет. Учитель готовит урок кнопкой «+ Новый урок».</p>}
       <ul className="flex flex-col gap-2">
         {sorted.map((l) => (

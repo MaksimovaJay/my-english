@@ -14,6 +14,7 @@ export const TOPICS: Topic[] = [
   { id: 'present-simple', title: 'Do you…? и распорядок дня', emoji: '⏰', group: 'class', order: 7 },
   { id: 'directions', title: 'Направления', emoji: '🧭', group: 'class', order: 8 },
   { id: 'was-were', title: 'was / were', emoji: '⏪', group: 'class', order: 9 },
+  { id: 'holidays', title: 'Отдых и предпочтения', emoji: '🏖', group: 'class', order: 9.5 },
   { id: 'basic', title: 'Базовые слова', emoji: '🧱', group: 'class', order: 10 },
   { id: 'nature', title: 'Природа', emoji: '🌳', group: 'class', order: 11 },
   { id: 'numbers', title: 'Числа 0–10', emoji: '🔢', group: 'class', order: 12 },

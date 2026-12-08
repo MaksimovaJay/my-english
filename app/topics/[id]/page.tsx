@@ -111,8 +111,8 @@ export default function TopicPage() {
       {tabs.length === 0 && (
         <p className="card p-4 text-sm text-gray-500">В этой теме пока пусто. Добавьте слова кнопкой «+» внизу справа и выберите эту тему.</p>
       )}
-      {tab === 'words' && <VocabCardList items={words} onEdit={setEditing} />}
-      {tab === 'phrases' && <VocabCardList items={phrases} onEdit={setEditing} />}
+      {tab === 'words' && <VocabCardList items={words} onEdit={setEditing} onUpdate={updateItem} />}
+      {tab === 'phrases' && <VocabCardList items={phrases} onEdit={setEditing} onUpdate={updateItem} />}
       {tab === 'rule' && grammar.map((g) => <GrammarTopicCard key={g.id} topic={g} showExercises={false} />)}
       {tab === 'exercises' &&
         grammar.flatMap((g) =>

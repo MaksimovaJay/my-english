@@ -3,21 +3,27 @@
 import { useMemo, useState } from 'react';
 import Link from 'next/link';
 import { useParams, useRouter } from 'next/navigation';
-import { Trash2 } from 'lucide-react';
+import { Pencil, Trash2 } from 'lucide-react';
 import { Homework, SentenceOrderItem, VocabItem } from '@/types/models';
 import { useLessonsStore } from '@/lib/storage/lessonsStore';
 import { useWordsStore } from '@/lib/storage/wordsStore';
 import { usePhrasesStore } from '@/lib/storage/phrasesStore';
 import { useGrammarStore } from '@/lib/storage/grammarStore';
 import { useTopicsStore } from '@/lib/storage/topicsStore';
-import { completeLesson, lessonDeletion } from '@/lib/learning/lessons';
+import { applyLessonEdits, completeLesson, LessonInput, lessonDeletion, lessonPages, lessonToInput } from '@/lib/learning/lessons';
 import { pluralRu } from '@/lib/utils';
 import { createInitialReviewState } from '@/lib/learning/review';
 import { isQuotaError, QUOTA_MESSAGE } from '@/lib/learning/images';
 import { useTopics } from '@/components/topics/useTopicContents';
 import { VocabCardList } from '@/components/topics/VocabCardList';
 import { TopicPractice } from '@/components/topics/TopicPractice';
-import { ImagePicker } from '@/components/homework/ImagePicker';
+import { LessonBook } from '@/components/lessons/LessonBook';
+import { LessonForm } from '@/components/lessons/LessonForm';
+import { commitLessonStudy, studiedEnglish } from '@/components/lessons/commitLesson';
+import { RichText } from '@/components/shared/RichText';
+import { QuestionCards } from '@/components/games/QuestionCards';
+import { DiceGame } from '@/components/games/DiceGame';
+import { lessonDeck, lessonDiceMode } from '@/lib/learning/lessonGames';
 import { HomeworkExercises } from '@/components/homework/HomeworkExercises';
 import { BackLink } from '@/components/shared/BackLink';
 
@@ -36,6 +42,7 @@ export default function LessonPage() {
   const updateLesson = useLessonsStore((s) => s.update);
   const topics = useTopics();
   const [error, setError] = useState<string | null>(null);
+  const [editing, setEditing] = useState(false);
   const router = useRouter();
 
   // Lesson words are not in the base yet: practice runs on temporary cards (answers here don't touch review).
@@ -50,7 +57,10 @@ export default function LessonPage() {
       .map((s, i) => ({
         id: `${lesson.id}-s${i}`, english: s.sentence, translation: s.translation ?? '', category: 'lesson', tags: [], dateAdded: lesson.date, review: createInitialReviewState(),
       }));
-    return [...words, ...sentences];
+    const learned = (lesson.sentences ?? []).map((s, i) => ({
+      id: `${lesson.id}-t${i}`, english: s.english, translation: s.translation, category: 'lesson', tags: [], dateAdded: lesson.date, review: createInitialReviewState(),
+    }));
+    return [...words, ...sentences, ...learned];
   }, [lesson]);
 
   if (!lesson) {
@@ -73,8 +83,8 @@ export default function LessonPage() {
 
   function finish() {
     if (!window.confirm('Завершить урок? Слова, предложения, правило и упражнения перейдут в раздел «Темы».')) return;
-    const result = completeLesson(lesson!, useWordsStore.getState().items, topics);
-    useTopicsStore.getState().add(result.topic);
+    const result = completeLesson(lesson!, useWordsStore.getState().items, topics, new Date(), usePhrasesStore.getState().items);
+    if (result.topic) useTopicsStore.getState().add(result.topic);
     result.newWords.forEach((w) => useWordsStore.getState().add(w));
     result.phrases.forEach((p) => usePhrasesStore.getState().add(p));
     if (result.grammar) useGrammarStore.getState().add(result.grammar);
@@ -108,38 +118,78 @@ export default function LessonPage() {
     router.push('/lessons');
   }
 
+  function saveEdits(input: LessonInput) {
+    const next = commitLessonStudy(applyLessonEdits(lesson!, input), topics); // throws on an empty title: the form shows it
+    try {
+      updateLesson(next);
+    } catch (err) {
+      throw isQuotaError(err) ? new Error(QUOTA_MESSAGE) : err;
+    }
+    setError(null);
+    setEditing(false);
+  }
+
+  function saveAnswer(pageId: string, answer: string) {
+    const pages = lessonPages(lesson!).map((p) => (p.id === pageId ? { ...p, answer } : p));
+    save({ ...lesson!, pages, images: undefined });
+  }
+
   const done = lesson.status === 'completed';
+  const pages = lessonPages(lesson);
+  const deck = lesson.games.includes('cards') ? lessonDeck(lesson) : null;
+  const diceMode = lesson.games.includes('dice') ? lessonDiceMode(lesson) : null;
+  const practiceModes = lesson.games.filter((g) => g !== 'cards' && g !== 'dice');
+
+  if (editing) {
+    return (
+      <div className="mx-auto max-w-3xl">
+        <BackLink href="/lessons" label="Ко всем урокам" />
+        {done && <p className="mb-3 text-sm text-amber-700 dark:text-amber-300">Урок уже завершён: изменения сохранятся в уроке, но слова и правило в теме останутся прежними.</p>}
+        <LessonForm initial={lessonToInput(lesson)} onSave={saveEdits} onCancel={() => setEditing(false)} knownEnglish={studiedEnglish()} />
+      </div>
+    );
+  }
 
   return (
     <div className="mx-auto max-w-3xl">
       <BackLink href="/lessons" label="Ко всем урокам" />
-      <h1 className="text-xl font-bold">🎓 Урок {lesson.number} · {lesson.title}</h1>
+      <div className="flex items-start gap-2">
+        <h1 className="flex-1 text-xl font-bold">🎓 Урок {lesson.number} · {lesson.title}</h1>
+        <button type="button" className="flex shrink-0 items-center gap-1 rounded-full border px-3 py-1 text-sm hover:bg-violet-50 dark:hover:bg-violet-500/15" onClick={() => setEditing(true)}>
+          <Pencil size={14} /> Изменить
+        </button>
+      </div>
       <p className="mb-4 text-xs text-gray-500">{lesson.date} · {done ? '✅ проведён' : 'запланирован'}</p>
       {error && <p className="mb-3 text-sm text-red-600">{error}</p>}
 
-      {done && lesson.topicId && (
+      {lesson.topicId && (
         <Link href={`/topics/${lesson.topicId}`} className="card mb-6 block p-3 text-sm hover:border-pink-400">
-          Материал урока теперь в разделе «Темы» — <strong>открыть тему →</strong>
+          {done ? 'Материал урока теперь в разделе «Темы»' : 'Слова и предложения урока уже в изучении'} — <strong>открыть тему →</strong>
         </Link>
       )}
 
       {lesson.description && <p className="mb-6 whitespace-pre-line">{lesson.description}</p>}
 
-      {(lesson.images?.length || !done) && (
-        <Section title="🖼 Картинки">
-          <ImagePicker images={lesson.images ?? []} onChange={(images) => save({ ...lesson, images })} />
+      {pages.length > 0 && (
+        <Section title="📖 Страницы учебника">
+          <LessonBook pages={pages} onAnswer={saveAnswer} />
         </Section>
+      )}
+      {pages.length === 0 && !done && (
+        <button type="button" className="card mb-6 block w-full border-dashed p-3 text-sm text-gray-500 hover:border-pink-400" onClick={() => setEditing(true)}>
+          📖 Добавить страницы учебника с заданиями
+        </button>
       )}
 
       {lesson.conditions && (
         <Section title="📋 Условия">
-          <p className="card whitespace-pre-line p-3 text-sm">{lesson.conditions}</p>
+          <RichText text={lesson.conditions} className="card p-3" />
         </Section>
       )}
 
       {lesson.rules && (
         <Section title="📖 Правило">
-          <p className="card whitespace-pre-line p-3 text-sm">{lesson.rules}</p>
+          <RichText text={lesson.rules} className="card p-3" />
         </Section>
       )}
 
@@ -155,9 +205,21 @@ export default function LessonPage() {
         </Section>
       )}
 
-      {lesson.games.length > 0 && practiceItems.length > 0 && (
+      {practiceModes.length > 0 && practiceItems.length > 0 && (
         <Section title="🎮 Игры урока">
-          <TopicPractice items={practiceItems} onUpdateItem={() => {}} modes={lesson.games} />
+          <TopicPractice items={practiceItems} onUpdateItem={() => {}} modes={practiceModes} />
+        </Section>
+      )}
+
+      {deck && (
+        <Section title="🃏 Карты-вопросы">
+          <QuestionCards key={deck.questions.join('\n')} decks={[deck]} only />
+        </Section>
+      )}
+
+      {diceMode && (
+        <Section title="🎲 Кубики">
+          <DiceGame key={JSON.stringify(lesson.dice)} items={practiceItems} modes={[diceMode]} only />
         </Section>
       )}
 

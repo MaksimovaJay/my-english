@@ -87,7 +87,6 @@ export const seedWords: Word[] = [
   w({ english: 'drink', translation: 'пить / напиток', ipa: 'drɪŋk', ruPronunciation: 'дринк', example: 'Do you drink coffee?', exampleTranslation: 'Ты пьёшь кофе?', category: 'can' }),
   w({ english: 'work', translation: 'работа / работать', ipa: 'wɜːk', ruPronunciation: 'уёрк', example: 'Do you like your work?', exampleTranslation: 'Тебе нравится твоя работа?', category: 'can' }),
   w({ english: 'give', translation: 'давать', ipa: 'ɡɪv', ruPronunciation: 'гив', example: 'Give me the book, please.', exampleTranslation: 'Дай мне книгу, пожалуйста.', category: 'can' }),
-  w({ english: 'prefer', translation: 'предпочитать', ipa: 'prɪˈfɜː', ruPronunciation: 'прифЁ', example: 'No, I prefer tea.', exampleTranslation: 'Нет, я предпочитаю чай.', category: 'can' }),
   w({ english: 'wash', translation: 'мыть / умываться', ipa: 'wɒʃ', ruPronunciation: 'уош', example: 'I wash every morning.', exampleTranslation: 'Я умываюсь каждое утро.', category: 'can' }),
 
   // 10. Дополнительные слова
@@ -142,5 +141,15 @@ export const seedWords: Word[] = [
   w({ english: 'eight', translation: '8', ipa: 'eɪt', ruPronunciation: 'эйт', category: 'numbers' }),
   w({ english: 'nine', translation: '9', ipa: 'naɪn', ruPronunciation: 'найн', category: 'numbers' }),
   w({ english: 'ten', translation: '10', ipa: 'ten', ruPronunciation: 'тэн', category: 'numbers' }),
-  ...seedExtraWords,
+
+  // Отдых и предпочтения
+  w({ english: 'prefer', translation: 'предпочитать', ipa: 'prɪˈfɜː', ruPronunciation: 'прифЁ', example: 'No, I prefer tea.', exampleTranslation: 'Нет, я предпочитаю чай.', notes: 'I prefer the sea to the mountains. — Я предпочитаю море горам (prefer A to B).', category: 'holidays' }),
+  w({ english: 'mountains', translation: 'горы', ipa: 'ˈmaʊntɪnz', ruPronunciation: 'мАунтинз', example: 'I prefer the mountains.', exampleTranslation: 'Я предпочитаю горы.', notes: 'одна гора — a mountain; в горах — in the mountains', category: 'holidays' }),
+  w({ english: 'sea', translation: 'море', ipa: 'siː', ruPronunciation: 'си', example: 'Was your hotel near the sea?', exampleTranslation: 'Твой отель был рядом с морем?', notes: 'у моря — by the sea; на море (отдыхать) — at the sea', category: 'holidays' }),
+  w({ english: 'winter', translation: 'зима', ipa: 'ˈwɪntə', ruPronunciation: 'уИнтэ', example: 'I usually spend winter at home.', exampleTranslation: 'Зиму я обычно провожу дома.', notes: 'зимой — in winter', category: 'holidays' }),
+  w({ english: 'what kind', translation: 'какой вид / какой (тип)', ipa: 'wɒt kaɪnd', ruPronunciation: 'уот кайнд', example: 'What kind of music do you like?', exampleTranslation: 'Какую музыку ты любишь?', notes: 'всегда с of: What kind of …? — Какого рода / какой …?', category: 'holidays' }),
+  w({ english: 'usually', translation: 'обычно', ipa: 'ˈjuːʒuəli', ruPronunciation: 'Южуали', example: 'I usually drink tea in the morning.', exampleTranslation: 'Утром я обычно пью чай.', notes: 'стоит перед глаголом: I usually go…; но после am/is/are: I am usually tired.', category: 'holidays' }),
+  w({ english: 'spend', translation: 'тратить / проводить (время)', ipa: 'spend', ruPronunciation: 'спэнд', example: 'Where do you usually spend your holidays?', exampleTranslation: 'Где ты обычно проводишь отпуск?', notes: 'spend money — тратить деньги; spend time — проводить время. Прошедшее: spent.', category: 'holidays' }),
+  w({ english: 'favorite', translation: 'любимый', ipa: 'ˈfeɪvərɪt', ruPronunciation: 'фЭйворит', example: 'What is your favorite season?', exampleTranslation: 'Какое твоё любимое время года?', notes: 'про всё, кроме людей: favorite food, favorite city. В британском написании — favourite.', category: 'holidays' }),
+  w({ english: 'would you like', translation: 'ты бы хотел(а)? / не хотите ли? (очень вежливо)', ipa: 'wʊd juː laɪk', ruPronunciation: 'вуд ю лайк', example: 'Would you like some tea?', exampleTranslation: 'Не хотите ли чаю?', notes: 'вежливая замена do you want: Would you like + существительное / + to + глагол', category: 'holidays' }),  ...seedExtraWords,
 ];

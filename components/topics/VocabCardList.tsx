@@ -4,8 +4,9 @@ import { useState } from 'react';
 import { EyeOff, Eye, Pencil } from 'lucide-react';
 import { VocabItem } from '@/types/models';
 import { ListenButton } from '@/components/shared/ListenButton';
+import { returnToStudy } from '@/lib/learning/review';
 
-export function VocabCardList({ items, onEdit }: { items: VocabItem[]; onEdit?: (item: VocabItem) => void }) {
+export function VocabCardList({ items, onEdit, onUpdate }: { items: VocabItem[]; onEdit?: (item: VocabItem) => void; onUpdate?: (item: VocabItem) => void }) {
   const [hidden, setHidden] = useState(false);
   const [revealed, setRevealed] = useState<Set<string>>(new Set());
 
@@ -39,6 +40,20 @@ export function VocabCardList({ items, onEdit }: { items: VocabItem[]; onEdit?: 
                   <ListenButton text={item.english} />
                 </span>
                 {item.ruPronunciation && <span className="text-xs text-gray-500">[{item.ruPronunciation}]</span>}
+                {item.review.mastered && (
+                  <button
+                    type="button"
+                    title={onUpdate ? 'Вернуть в карточки' : undefined}
+                    disabled={!onUpdate}
+                    className="rounded-full bg-green-100 px-1.5 text-[10px] text-green-800 dark:bg-green-500/20 dark:text-green-200"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      onUpdate?.({ ...item, review: returnToStudy(item.review) });
+                    }}
+                  >
+                    ✅ выучено{onUpdate && ' · вернуть'}
+                  </button>
+                )}
                 {item.review.forgetting && <span className="rounded-full bg-amber-100 px-1.5 text-[10px] text-amber-800 dark:bg-amber-500/20 dark:text-amber-200">🤔 забываю</span>}
                 {onEdit && (
                   <button

@@ -2,6 +2,7 @@ import { ReviewState } from '@/types/models';
 
 /** How much more often a word should come up in games and practice. */
 export function practiceWeight(item: { review: ReviewState }): number {
+  if (item.review.mastered) return 0.3; // «Next»: already known — comes up rarely
   if (item.review.forgetting) return 3; // «Знаю, но забываю»
   if (item.review.mistakeCount > 0 && item.review.status !== 'known') return 2; // had mistakes, not learned yet
   return 1;

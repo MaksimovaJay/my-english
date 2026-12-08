@@ -14,7 +14,7 @@ describe('buildLesson', () => {
       4
     );
     expect(lesson).toMatchObject({
-      number: 4, title: 'Past simple', date: '2026-10-03', status: 'planned', description: 'Про выходные', images: ['img'],
+      number: 4, title: 'Past simple', date: '2026-10-03', status: 'planned', description: 'Про выходные', pages: [{ image: 'img' }],
       words: [{ english: 'noisy', translation: 'шумный' }, { english: 'quiet', translation: 'тихий' }],
       conditions: 'Сначала слова', rules: 'was / were', games: ['flashcards', 'matching'],
     });

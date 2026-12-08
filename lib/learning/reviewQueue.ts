@@ -9,6 +9,6 @@ export function getDueItems<T extends { review: ReviewState }>(items: T[], today
 /** «Мои ошибки»: words with mistakes (most first), then words marked «Знаю, но забываю». */
 export function getMistakeSorted<T extends { review: ReviewState }>(items: T[]): T[] {
   return [...items]
-    .filter((i) => i.review.mistakeCount > 0 || i.review.forgetting)
+    .filter((i) => !i.review.mastered && (i.review.mistakeCount > 0 || i.review.forgetting))
     .sort((a, b) => b.review.mistakeCount - a.review.mistakeCount);
 }
