@@ -6,7 +6,7 @@ export function shouldRemind(settings: { lastActiveDate: string | null } | undef
 
 export function reminderMessage(streak: number): { title: string; body: string } {
   return {
-    title: 'MJay English',
+    title: 'MJay Lingo',
     body: streak > 0
       ? `🔥 Серия ${streak} ${pluralRu(streak, ['день', 'дня', 'дней'])} — не прерывай! 10 минут английского?`
       : '🐱 Котик ждёт! 10 минут английского сегодня?',

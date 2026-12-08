@@ -17,8 +17,8 @@ export interface LangInfo {
 }
 
 export const LANGS: Record<Lang, LangInfo> = {
-  en: { flag: '🇬🇧', name: 'English', speech: 'en-US', translate: 'en', appName: 'MJay English', letters: 'abcdefghijklmnopqrstuvwxyz', myWordsTopic: 'my-words' },
-  tr: { flag: '🇹🇷', name: 'Türkçe', speech: 'tr-TR', translate: 'tr', appName: 'MJay Türkçe', letters: 'abcçdefgğhıijklmnoöprsştuüvyz', myWordsTopic: 'tr-my-words' },
+  en: { flag: '🇬🇧', name: 'English', speech: 'en-US', translate: 'en', appName: 'MJay Lingo', letters: 'abcdefghijklmnopqrstuvwxyz', myWordsTopic: 'my-words' },
+  tr: { flag: '🇹🇷', name: 'Türkçe', speech: 'tr-TR', translate: 'tr', appName: 'MJay Lingo', letters: 'abcçdefgğhıijklmnoöprsştuüvyz', myWordsTopic: 'tr-my-words' },
 };
 
 export const LANG_KEY = 'mjay-language';

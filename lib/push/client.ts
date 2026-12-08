@@ -54,7 +54,7 @@ export async function disableReminders(): Promise<void> {
 
 /** Shows a reminder right now (locally), to check notifications work on this device. */
 export async function testReminder(): Promise<void> {
-  await (await registration()).showNotification('MJay English', {
+  await (await registration()).showNotification('MJay Lingo', {
     body: '🐱 Так будет выглядеть напоминание!',
     icon: '/icons/icon-192.png',
     tag: 'test-reminder',

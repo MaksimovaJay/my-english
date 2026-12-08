@@ -1,6 +1,6 @@
 import { describe, it, expect, vi } from 'vitest';
 import { render, screen, fireEvent, waitFor } from '@testing-library/react';
-import { LessonBook } from './LessonBook';
+import { embedUrl, LessonBook } from './LessonBook';
 import { LessonForm } from './LessonForm';
 import { applyLessonEdits, buildLesson, formatLessonWords, lessonPages, lessonToInput, parseLessonWords } from '@/lib/learning/lessons';
 
@@ -38,6 +38,12 @@ describe('lesson pages', () => {
     expect(l.pages![0].links).toEqual(['wordwall.net/play/1']);
   });
 
+  it('plays YouTube links in its player', () => {
+    expect(embedUrl('https://www.youtube.com/watch?v=abc123&t=5')).toBe('https://www.youtube.com/embed/abc123');
+    expect(embedUrl('youtu.be/xyz')).toBe('https://www.youtube.com/embed/xyz');
+    expect(embedUrl('https://en.islcollective.com/video/1')).toBe('https://en.islcollective.com/video/1');
+  });
+
   it('shows older lessons’ pictures as pages', () => {
     expect(lessonPages({ id: 'x', images: ['a', 'b'] })).toEqual([{ id: 'x-img0', image: 'a' }, { id: 'x-img1', image: 'b' }]);
   });
@@ -57,7 +63,12 @@ describe('lesson pages', () => {
     render(<LessonBook pages={lesson().pages!} onAnswer={onAnswer} />);
     expect(screen.getByAltText('Страница учебника 1')).toHaveAttribute('src', 'https://img/1.jpg');
     expect(screen.getByText('Answer')).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: /wordwall.net/ })).toHaveAttribute('href', 'https://wordwall.net/play/1');
+    // A link opens inside the lesson («окно в окне»), with a way out to a separate tab.
+    fireEvent.click(screen.getByRole('button', { name: /wordwall.net/ }));
+    expect(screen.getByTitle('Ссылка: wordwall.net')).toHaveAttribute('src', 'https://wordwall.net/play/1');
+    expect(screen.getByRole('link', { name: /Открыть отдельно/ })).toHaveAttribute('href', 'https://wordwall.net/play/1');
+    fireEvent.click(screen.getByRole('button', { name: 'Закрыть окно ссылки' }));
+    expect(screen.queryByTitle('Ссылка: wordwall.net')).not.toBeInTheDocument();
     fireEvent.change(screen.getByLabelText('✍️ Мой ответ'), { target: { value: 'Anna was in Rome.' } });
     fireEvent.click(screen.getByRole('button', { name: 'Сохранить ответ' }));
     expect(onAnswer).toHaveBeenCalledWith('p1', 'Anna was in Rome.');

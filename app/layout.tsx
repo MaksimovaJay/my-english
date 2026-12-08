@@ -10,14 +10,14 @@ import { QuickAddWord } from '@/components/quickadd/QuickAddWord';
 const nunito = Nunito({ subsets: ['latin', 'cyrillic'], display: 'swap' });
 
 export const metadata: Metadata = {
-  title: 'MJay English',
-  applicationName: 'MJay English',
+  title: 'MJay Lingo',
+  applicationName: 'MJay Lingo',
   icons: {
     icon: [{ url: '/icons/favicon-48.png', sizes: '48x48', type: 'image/png' }, { url: '/icons/icon-192.png', sizes: '192x192', type: 'image/png' }],
     apple: [{ url: '/icons/apple-touch-icon.png', sizes: '180x180' }],
   },
   // Opened from the iPhone home screen it runs full-screen like an app (also required for reminders on iOS).
-  appleWebApp: { capable: true, title: 'MJay English', statusBarStyle: 'black-translucent' },
+  appleWebApp: { capable: true, title: 'MJay Lingo', statusBarStyle: 'black-translucent' },
 };
 
 export const viewport: Viewport = {

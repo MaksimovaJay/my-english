@@ -2,9 +2,9 @@ import type { MetadataRoute } from 'next';
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: 'MJay English',
-    short_name: 'MJay English',
-    description: 'Мой учебник английского: темы, игры, повторение и домашки.',
+    name: 'MJay Lingo',
+    short_name: 'MJay Lingo',
+    description: 'Учим английский и турецкий: темы, уроки, игры и повторение.',
     start_url: '/',
     display: 'standalone',
     background_color: '#07060b',

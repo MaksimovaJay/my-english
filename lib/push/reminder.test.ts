@@ -12,7 +12,7 @@ describe('reminders', () => {
     expect(reminderMessage(5).body).toContain('5 дней');
     expect(reminderMessage(1).body).toContain('1 день');
     expect(reminderMessage(0).body).not.toContain('Серия');
-    expect(reminderMessage(0).title).toBe('MJay English');
+    expect(reminderMessage(0).title).toBe('MJay Lingo');
   });
 
   it('computes the date in the reminder timezone', () => {
