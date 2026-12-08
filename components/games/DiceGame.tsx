@@ -27,7 +27,7 @@ const primary = 'rounded-full bg-gradient-to-r from-violet-600 to-pink-500 px-5 
 /** Cells of a 3×3 grid that hold a pip, for 1…6. */
 const PIPS: number[][] = [[4], [0, 8], [0, 4, 8], [0, 2, 6, 8], [0, 2, 4, 6, 8], [0, 2, 3, 5, 6, 8]];
 
-function DieFace({ value, rolling }: { value: number | null; rolling: boolean }) {
+export function DieFace({ value, rolling }: { value: number | null; rolling: boolean }) {
   return (
     <div
       className={cn(

@@ -10,13 +10,15 @@ import { SpeakPractice } from '@/components/exercises/SpeakPractice';
 import { WordBankGame } from '@/components/games/WordBankGame';
 import { QuestionCards } from '@/components/games/QuestionCards';
 import { DiceGame } from '@/components/games/DiceGame';
+import { SuffixGame } from '@/components/games/SuffixGame';
+import { TurkishDice } from '@/components/games/TurkishDice';
 import { useLessonsStore } from '@/lib/storage/lessonsStore';
 import { lessonDecks, lessonDiceModes } from '@/lib/learning/lessonGames';
 import { useLanguageStore } from '@/lib/learning/language';
 import { useTopicContents } from '@/components/topics/useTopicContents';
 import { cn } from '@/lib/utils';
 
-type Game = 'matching' | 'floating' | 'sentence' | 'wordbank' | 'letters' | 'timed' | 'speak' | 'cards' | 'dice';
+type Game = 'matching' | 'floating' | 'sentence' | 'wordbank' | 'letters' | 'timed' | 'speak' | 'cards' | 'dice' | 'suffix' | 'trdice';
 
 const GAMES: { id: Game; label: string }[] = [
   { id: 'matching', label: '🔗 Найди пару' },
@@ -28,7 +30,12 @@ const GAMES: { id: Game; label: string }[] = [
   { id: 'speak', label: '🎤 Скажи' },
   { id: 'cards', label: '🃏 Карты-вопросы' },
   { id: 'dice', label: '🎲 Кубики' },
+  { id: 'suffix', label: '🧷 Окончания' },
+  { id: 'trdice', label: '🎲 Кубики спряжения' },
 ];
+
+/** Games that only make sense in one language. */
+const ONLY: Partial<Record<Game, 'en' | 'tr'>> = { dice: 'en', suffix: 'tr', trdice: 'tr' };
 
 export default function GamesPage() {
   const contents = useTopicContents().filter((c) => c.words.length + c.phrases.length > 0);
@@ -48,7 +55,7 @@ export default function GamesPage() {
     <div className="mx-auto max-w-3xl">
       <h1 className="mb-4 text-xl font-bold">🎮 Игры</h1>
       <div className="mb-4 flex flex-wrap items-center gap-2">
-        {GAMES.filter((g) => lang === 'en' || g.id !== 'dice' && (g.id !== 'cards' || decks.length > 0)).map((g) => (
+        {GAMES.filter((g) => (ONLY[g.id] ?? lang) === lang && (lang === 'en' || g.id !== 'cards' || decks.length > 0)).map((g) => (
           <button
             key={g.id}
             type="button"
@@ -90,6 +97,8 @@ export default function GamesPage() {
       {/* key: lessons load after the first render — start again once their decks arrive */}
       {game === 'cards' && <QuestionCards key={decks.map((d) => d.id).join()} decks={decks} only={lang !== 'en'} />}
       {game === 'dice' && <DiceGame key={diceModes.map((m) => m.id).join()} items={items} modes={diceModes} />}
+      {game === 'suffix' && <SuffixGame />}
+      {game === 'trdice' && <TurkishDice key={topicId} items={items} />}
     </div>
   );
 }
